@@ -120,7 +120,7 @@
         /* TECLADO VIRTUAL TOUCH */
         .teclado {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             grid-template-rows: repeat(4, 1fr);
             gap: 6px;
             height: 48%; /* Proporção ideal para encaixe perfeito */
@@ -184,62 +184,79 @@
 
     <!-- TECLADO VIRTUAL TOUCH -->
     <div class="teclado">
-        <button class="btn-tecla" onclick="adicionarDigito('1')">1</button>
-        <button class="btn-tecla" onclick="adicionarDigito('2')">2</button>
-        <button class="btn-tecla" onclick="adicionarDigito('3')">3</button>
-        
-        <button class="btn-tecla" onclick="adicionarDigito('4')">4</button>
-        <button class="btn-tecla" onclick="adicionarDigito('5')">5</button>
-        <button class="btn-tecla" onclick="adicionarDigito('6')">6</button>
-        
         <button class="btn-tecla" onclick="adicionarDigito('7')">7</button>
         <button class="btn-tecla" onclick="adicionarDigito('8')">8</button>
         <button class="btn-tecla" onclick="adicionarDigito('9')">9</button>
-        
         <button class="btn-tecla btn-clear" onclick="limpar()">C</button>
-        <button class="btn-tecla" onclick="adicionarDigito('0')">0</button>
+
+        <button class="btn-tecla" onclick="adicionarDigito('4')">4</button>
+        <button class="btn-tecla" onclick="adicionarDigito('5')">5</button>
+        <button class="btn-tecla" onclick="adicionarDigito('6')">6</button>
         <button class="btn-tecla btn-back" onclick="apagarDigito()">⌫</button>
+
+        <button class="btn-tecla" onclick="adicionarDigito('1')">1</button>
+        <button class="btn-tecla" onclick="adicionarDigito('2')">2</button>
+        <button class="btn-tecla" onclick="adicionarDigito('3')">3</button>
+        <button class="btn-tecla" onclick="adicionarVirgula()">,</button>
+
+        <button class="btn-tecla" style="grid-column: span 4" onclick="adicionarDigito('0')">0</button>
     </div>
 
     <script>
         const input = document.getElementById("valorInput");
         const tabelaBody = document.getElementById("tabelaBody");
-        let digitos = "";
-
         function formatarReal(valor) {
             return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         }
 
+        let entrada = ""; // texto digitado, ex.: "123,45" (calculadora comum)
+
         function adicionarDigito(d) {
-            if (digitos.length >= 8) return; // Limite de dígitos
-            if (digitos === "" && d === "0") return; // Evita zeros à esquerda
-            digitos += d;
+            const partes = entrada.split(",");
+            if (partes.length === 2) {
+                if (partes[1].length >= 2) return; // no máximo 2 casas de centavos
+            } else if (partes[0].length >= 9) {
+                return; // limite da parte inteira
+            }
+            if (entrada === "0") {
+                entrada = d; // troca o zero inicial, como calculadora comum
+            } else {
+                entrada += d;
+            }
+            atualizar();
+        }
+
+        function adicionarVirgula() {
+            if (entrada.includes(",")) return; // uma vírgula só
+            entrada = entrada === "" ? "0," : entrada + ",";
             atualizar();
         }
 
         function apagarDigito() {
-            digitos = digitos.slice(0, -1);
+            entrada = entrada.slice(0, -1);
             atualizar();
         }
 
         function limpar() {
-            digitos = "";
+            entrada = "";
             atualizar();
         }
 
         function obterValorFloat() {
-            if (!digitos) return 0;
-            return parseInt(digitos, 10) / 100;
+            if (!entrada) return 0;
+            return parseFloat(entrada.replace(",", ".")) || 0;
+        }
+
+        function formatarEntrada() {
+            const partes = entrada.split(",");
+            const inteiro = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            return "R$ " + inteiro + (partes.length === 2 ? "," + partes[1] : "");
         }
 
         function atualizar() {
             let valor = obterValorFloat();
 
-            if (valor > 0) {
-                input.value = formatarReal(valor);
-            } else {
-                input.value = "";
-            }
+            input.value = entrada === "" ? "" : formatarEntrada();
 
             tabelaBody.innerHTML = "";
             if (valor <= 0) return;
