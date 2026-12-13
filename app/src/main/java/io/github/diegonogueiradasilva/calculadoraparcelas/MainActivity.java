@@ -17,7 +17,7 @@ public class MainActivity extends Activity {
         webView.setBackgroundColor(Color.parseColor("#111111"));
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(false);
+        s.setDomStorageEnabled(true); // historico salvo no aparelho (localStorage)
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setSupportZoom(false);
