@@ -24,16 +24,15 @@
         body {
             display: flex;
             flex-direction: column;
-            padding: 10px;
-            max-width: 480px;
-            margin: 0 auto;
+            padding: 8px;
+            width: 100%;
             gap: 6px;
         }
 
         /* ABAS */
         .abas {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 6px;
         }
 
@@ -42,9 +41,10 @@
             color: #ccc;
             border: 1px solid #333;
             border-radius: 8px;
-            font-size: 0.95rem;
+            font-size: clamp(0.72rem, 3.4vw, 0.95rem);
             font-weight: bold;
-            padding: 10px 0;
+            padding: 10px 1px;
+            white-space: nowrap;
             cursor: pointer;
             touch-action: manipulation;
         }
@@ -86,10 +86,10 @@
             color: #fff;
             border: 2px solid #333;
             border-radius: 8px;
-            font-size: 1.8rem;
+            font-size: clamp(1.25rem, 4.2vh, 1.8rem);
             font-weight: bold;
             text-align: center;
-            padding: 8px;
+            padding: 5px 8px;
             outline: none;
             width: 100%;
             cursor: default;
@@ -105,30 +105,8 @@
             gap: 6px;
         }
 
-        .tipo-desconto {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            margin-top: 4px;
-        }
 
-        .tipo-desconto button {
-            background-color: #222;
-            color: #ccc;
-            border: 1px solid #333;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: bold;
-            padding: 6px 0;
-            cursor: pointer;
-            touch-action: manipulation;
-        }
 
-        .tipo-desconto button.ativo {
-            background-color: #00C853;
-            color: #fff;
-            border-color: #00C853;
-        }
 
         /* TABELA DE PARCELAS */
         .container-tabela {
@@ -139,16 +117,16 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            min-height: 120px;
+            min-height: 0;
         }
 
         .tabela-header {
             display: grid;
             grid-template-columns: 1fr 2fr;
             background-color: #0066FF;
-            padding: 6px 0;
+            padding: 4px 0;
             font-weight: bold;
-            font-size: 0.85rem;
+            font-size: clamp(0.72rem, 1.9vh, 0.85rem);
             text-align: center;
             letter-spacing: 0.5px;
         }
@@ -158,20 +136,23 @@
             display: flex;
             flex-direction: column;
             gap: 2px;
-            overflow-y: auto;
+            overflow: hidden;
             background-color: #111;
             border-bottom-left-radius: 6px;
             border-bottom-right-radius: 6px;
         }
 
         .linha {
+            flex: 1;
+            min-height: 0;
             display: grid;
             grid-template-columns: 1fr 2fr;
             align-items: center;
             text-align: center;
             font-weight: bold;
-            font-size: 1rem;
-            padding: 6px 0;
+            font-size: clamp(0.8rem, 2.15vh, 1.05rem);
+            padding: 0 4px;
+            white-space: nowrap;
         }
 
         .linha.off {
@@ -190,13 +171,13 @@
         .linha.resumo {
             background-color: #1a1a1a;
             color: #ccc;
-            font-size: 0.9rem;
+            font-size: clamp(0.76rem, 2vh, 0.95rem);
         }
 
         .linha.resumo.final {
             background-color: #003a8c;
             color: #fff;
-            font-size: 1rem;
+            font-size: clamp(0.82rem, 2.15vh, 1.05rem);
         }
 
         /* TECLADO VIRTUAL TOUCH */
@@ -205,14 +186,13 @@
             grid-template-columns: repeat(4, 1fr);
             grid-template-rows: repeat(4, 1fr);
             gap: 6px;
-            height: 44%;
-            max-height: 280px;
+            flex: 1.05;
+            min-height: 0;
         }
 
         .teclado.calculadora {
             grid-template-rows: repeat(5, 1fr);
-            height: 58%;
-            max-height: 360px;
+            flex: 2.7;
         }
 
         .btn-tecla {
@@ -220,9 +200,10 @@
             color: #fff;
             border: 1px solid #333;
             border-radius: 8px;
-            font-size: 1.5rem;
+            font-size: clamp(1.15rem, 3.4vh, 1.6rem);
             font-weight: bold;
             display: flex;
+            min-height: 0;
             align-items: center;
             justify-content: center;
             cursor: pointer;
@@ -270,7 +251,8 @@
             border-radius: 8px;
             padding: 10px 14px;
             text-align: right;
-            min-height: 96px;
+            flex: 1;
+            min-height: 0;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
@@ -287,10 +269,37 @@
         }
 
         .visor-resultado {
-            font-size: 2.6rem;
+            font-size: clamp(2.2rem, 8.5vh, 4rem);
             font-weight: bold;
             white-space: nowrap;
             overflow: hidden;
+        }
+        /* HISTÓRICO */
+        .historico-topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .historico-topo span { font-weight: bold; color: #ccc; font-size: 0.9rem; }
+        .btn-limpar-historico {
+            background-color: #d32f2f; color: #fff; border: none; border-radius: 8px;
+            font-weight: bold; padding: 8px 14px; cursor: pointer; touch-action: manipulation;
+        }
+        .historico-lista {
+            flex: 1; min-height: 0; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .historico-vazio { color: #888; text-align: center; padding: 24px 8px; font-weight: bold; }
+        .registro { background-color: #1a1a1a; border: 1px solid #333; border-radius: 8px; padding: 6px; }
+        .registro img { width: 100%; display: block; border-radius: 6px; }
+        .registro-rodape {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 6px 2px 2px; color: #aaa; font-size: 0.8rem; font-weight: bold;
+        }
+        .btn-excluir-registro {
+            background: none; border: none; color: #ff6666; font-size: 1rem;
+            cursor: pointer; touch-action: manipulation; padding: 2px 6px;
         }
     </style>
 </head>
@@ -301,6 +310,7 @@
         <button class="aba ativa" id="abaParcelas" onclick="trocarAba('parcelas')">Parcelas</button>
         <button class="aba" id="abaDesconto" onclick="trocarAba('desconto')">Desconto</button>
         <button class="aba" id="abaCalculadora" onclick="trocarAba('calculadora')">Calculadora</button>
+        <button class="aba" id="abaHistorico" onclick="trocarAba('historico')">Histórico</button>
     </div>
 
     <!-- ABA PARCELAS -->
@@ -331,10 +341,6 @@
             <div class="header">
                 <label for="descontoInput">Desconto</label>
                 <input type="text" id="descontoInput" readonly inputmode="none" placeholder="0%" onfocus="this.blur()" onclick="selecionarCampoDesconto('desconto')">
-                <div class="tipo-desconto">
-                    <button id="tipoPercentual" class="ativo" onclick="trocarTipoDesconto('percentual')">%</button>
-                    <button id="tipoReais" onclick="trocarTipoDesconto('reais')">R$</button>
-                </div>
             </div>
         </div>
 
@@ -357,6 +363,15 @@
         </div>
 
         <div class="teclado calculadora" id="tecladoCalculadora"></div>
+    </div>
+
+    <!-- ABA HISTÓRICO -->
+    <div class="painel" id="painelHistorico">
+        <div class="historico-topo">
+            <span id="historicoContagem"></span>
+            <button class="btn-limpar-historico" onclick="limparHistorico()">Limpar histórico</button>
+        </div>
+        <div class="historico-lista" id="historicoLista"></div>
     </div>
 
     <script>
@@ -404,10 +419,9 @@
             campo.entrada = "";
         }
 
-        // ---------- lógica pura: desconto ----------
-        // tipo: "percentual" (desconto em %) ou "reais" (desconto em R$)
-        function calcularDesconto(valor, desconto, tipo) {
-            let valorDesconto = tipo === "percentual" ? valor * desconto / 100 : desconto;
+        // ---------- lógica pura: desconto (só em porcentagem) ----------
+        function calcularDesconto(valor, descontoPercentual) {
+            let valorDesconto = valor * descontoPercentual / 100;
             if (valorDesconto > valor) valorDesconto = valor;
             if (valorDesconto < 0) valorDesconto = 0;
             return { valorDesconto: valorDesconto, valorFinal: valor - valorDesconto };
@@ -536,6 +550,145 @@
             calc.esperando = true;
         }
 
+        // ---------- histórico com print automático ----------
+        const HISTORICO_CHAVE = "historicoCalculosV1";
+        const HISTORICO_MAX = 40;
+        let historico = carregarHistorico();
+        const ultimasAssinaturas = {};
+        const temporizadoresHistorico = {};
+
+        function carregarHistorico() {
+            try {
+                const bruto = localStorage.getItem(HISTORICO_CHAVE);
+                const lista = bruto ? JSON.parse(bruto) : [];
+                return Array.isArray(lista) ? lista : [];
+            } catch (e) { return []; }
+        }
+
+        function persistirHistorico() {
+            while (historico.length > HISTORICO_MAX) historico.pop();
+            try {
+                localStorage.setItem(HISTORICO_CHAVE, JSON.stringify(historico));
+            } catch (e) {
+                // sem espaço: descarta os mais antigos até caber
+                while (historico.length > 1) {
+                    historico.pop();
+                    try { localStorage.setItem(HISTORICO_CHAVE, JSON.stringify(historico)); return; }
+                    catch (e2) { /* continua descartando */ }
+                }
+            }
+        }
+
+        // Desenha o "print" do resultado num canvas e devolve a imagem (data URL)
+        function gerarPrint(origem, titulo, linhas) {
+            const largura = 720;
+            const alturaLinha = 52;
+            const altura = 150 + linhas.length * alturaLinha + 24;
+            const canvas = document.createElement("canvas");
+            canvas.width = largura;
+            canvas.height = altura;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#111111";
+            ctx.fillRect(0, 0, largura, altura);
+            ctx.fillStyle = "#0066FF";
+            ctx.fillRect(0, 0, largura, 96);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 36px sans-serif";
+            ctx.textAlign = "left";
+            ctx.fillText(titulo, 28, 60);
+            ctx.font = "bold 24px sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText(origem, largura - 28, 60);
+            linhas.forEach(function (linha, i) {
+                const y = 120 + i * alturaLinha;
+                ctx.fillStyle = linha[2] === "off" ? "#00C853"
+                    : linha[2] === "final" ? "#003a8c"
+                    : (i % 2 === 0 ? "#2B2B2B" : "#3A3A3A");
+                ctx.fillRect(14, y, largura - 28, alturaLinha - 4);
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 28px sans-serif";
+                ctx.textAlign = "left";
+                ctx.fillText(linha[0], 36, y + 36);
+                ctx.textAlign = "right";
+                ctx.fillText(linha[1], largura - 36, y + 36);
+            });
+            return canvas.toDataURL("image/jpeg", 0.82);
+        }
+
+        function registrarHistorico(origem, titulo, linhas) {
+            const assinatura = origem + "|" + linhas.map(function (l) { return l[0] + "=" + l[1]; }).join(";");
+            if (ultimasAssinaturas[origem] === assinatura) return;
+            ultimasAssinaturas[origem] = assinatura;
+            historico.unshift({
+                id: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+                quando: new Date().toISOString(),
+                origem: origem,
+                titulo: titulo,
+                img: gerarPrint(origem, titulo, linhas)
+            });
+            persistirHistorico();
+            renderizarHistorico();
+        }
+
+        // Parcelas/Desconto calculam ao digitar: registra quando para de digitar
+        function agendarHistorico(origem, montar) {
+            clearTimeout(temporizadoresHistorico[origem]);
+            temporizadoresHistorico[origem] = setTimeout(function () {
+                const dados = montar();
+                if (dados) registrarHistorico(origem, dados[0], dados[1]);
+            }, 1200);
+        }
+
+        function renderizarHistorico() {
+            const lista = document.getElementById("historicoLista");
+            const contagem = document.getElementById("historicoContagem");
+            if (!lista) return;
+            contagem.textContent = historico.length === 0 ? "Nenhum cálculo ainda"
+                : historico.length + (historico.length === 1 ? " cálculo salvo" : " cálculos salvos");
+            lista.innerHTML = "";
+            if (historico.length === 0) {
+                const vazio = document.createElement("div");
+                vazio.className = "historico-vazio";
+                vazio.textContent = "Faça um cálculo em qualquer aba e o print dele aparece aqui automaticamente.";
+                lista.appendChild(vazio);
+                return;
+            }
+            historico.forEach(function (registro) {
+                const caixa = document.createElement("div");
+                caixa.className = "registro";
+                const img = document.createElement("img");
+                img.src = registro.img;
+                img.alt = registro.titulo;
+                const rodape = document.createElement("div");
+                rodape.className = "registro-rodape";
+                const quando = new Date(registro.quando);
+                const texto = document.createElement("span");
+                texto.textContent = registro.origem + " • " +
+                    quando.toLocaleDateString("pt-BR") + " " +
+                    quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+                const excluir = document.createElement("button");
+                excluir.className = "btn-excluir-registro";
+                excluir.textContent = "🗑";
+                excluir.onclick = function () {
+                    historico = historico.filter(function (r) { return r.id !== registro.id; });
+                    persistirHistorico();
+                    renderizarHistorico();
+                };
+                rodape.appendChild(texto);
+                rodape.appendChild(excluir);
+                caixa.appendChild(img);
+                caixa.appendChild(rodape);
+                lista.appendChild(caixa);
+            });
+        }
+
+        function limparHistorico() {
+            historico = [];
+            Object.keys(ultimasAssinaturas).forEach(function (k) { delete ultimasAssinaturas[k]; });
+            persistirHistorico();
+            renderizarHistorico();
+        }
+
         // ---------- tela ----------
         function criarLinha(forma, parcela, classe) {
             let div = document.createElement("div");
@@ -587,13 +740,20 @@
                 const classeTag = (i % 2 === 0) ? "par" : "impar";
                 tabelaBody.appendChild(criarLinha(i + "x", formatarReal(valor / i), classeTag));
             }
+
+            agendarHistorico("Parcelas", function () {
+                const v = textoParaNumero(campoParcelas.entrada);
+                if (v <= 0) return null;
+                const linhas = [["Valor", formatarReal(v), ""], ["10% OFF", formatarReal(v * 0.90), "off"]];
+                for (let i = 2; i <= 10; i++) linhas.push([i + "x", formatarReal(v / i), ""]);
+                return ["Parcelas de " + formatarReal(v), linhas];
+            });
         }
 
         // Aba Desconto
         const campoValorDesconto = criarCampo(9, 2);
-        const campoDesconto = criarCampo(9, 2);
+        const campoDesconto = criarCampo(3, 2);
         let campoDescontoAtivo = "valor";
-        let tipoDesconto = "percentual";
 
         function selecionarCampoDesconto(qual) {
             campoDescontoAtivo = qual;
@@ -601,12 +761,6 @@
             document.getElementById("descontoInput").classList.toggle("selecionado", qual === "desconto");
         }
 
-        function trocarTipoDesconto(tipo) {
-            tipoDesconto = tipo;
-            document.getElementById("tipoPercentual").classList.toggle("ativo", tipo === "percentual");
-            document.getElementById("tipoReais").classList.toggle("ativo", tipo === "reais");
-            atualizarDesconto();
-        }
 
         function atualizarDesconto() {
             const inputValor = document.getElementById("valorDescontoInput");
@@ -616,22 +770,13 @@
             const desconto = textoParaNumero(campoDesconto.entrada);
 
             inputValor.value = campoValorDesconto.entrada === "" ? "" : formatarEntradaDinheiro(campoValorDesconto.entrada);
-            if (campoDesconto.entrada === "") {
-                inputDesconto.value = "";
-            } else if (tipoDesconto === "percentual") {
-                inputDesconto.value = campoDesconto.entrada + "%";
-            } else {
-                inputDesconto.value = formatarEntradaDinheiro(campoDesconto.entrada);
-            }
-            inputDesconto.placeholder = tipoDesconto === "percentual" ? "0%" : "R$ 0,00";
+            inputDesconto.value = campoDesconto.entrada === "" ? "" : campoDesconto.entrada + "%";
 
             tabelaBody.innerHTML = "";
             if (valor <= 0) return;
 
-            const resultado = calcularDesconto(valor, desconto, tipoDesconto);
-            const rotuloDesconto = tipoDesconto === "percentual"
-                ? "Desconto (" + (campoDesconto.entrada || "0") + "%)"
-                : "Desconto";
+            const resultado = calcularDesconto(valor, desconto);
+            const rotuloDesconto = "Desconto (" + (campoDesconto.entrada || "0") + "%)";
 
             tabelaBody.appendChild(criarLinha("Valor original", formatarReal(valor), "resumo"));
             tabelaBody.appendChild(criarLinha(rotuloDesconto, "- " + formatarReal(resultado.valorDesconto), "resumo"));
@@ -640,6 +785,22 @@
             divisoes(resultado.valorFinal).forEach(function (divisao, indice) {
                 const classe = indice === 0 ? "off" : ((indice + 1) % 2 === 0 ? "par" : "impar");
                 tabelaBody.appendChild(criarLinha(divisao.forma, formatarReal(divisao.valor), classe));
+            });
+
+            agendarHistorico("Desconto", function () {
+                const v = textoParaNumero(campoValorDesconto.entrada);
+                const d = textoParaNumero(campoDesconto.entrada);
+                if (v <= 0) return null;
+                const r = calcularDesconto(v, d);
+                const linhas = [
+                    ["Valor original", formatarReal(v), ""],
+                    ["Desconto (" + (campoDesconto.entrada || "0") + "%)", "- " + formatarReal(r.valorDesconto), ""],
+                    ["Valor final", formatarReal(r.valorFinal), "final"]
+                ];
+                divisoes(r.valorFinal).forEach(function (divisao, indice) {
+                    linhas.push([divisao.forma, formatarReal(divisao.valor), indice === 0 ? "off" : ""]);
+                });
+                return ["Desconto de " + (campoDesconto.entrada || "0") + "%", linhas];
             });
         }
 
@@ -676,7 +837,15 @@
                     if (acao === "digito") calcDigito(calc, tecla[0]);
                     else if (acao === "virgula") calcVirgula(calc);
                     else if (acao === "operador") calcOperador(calc, tecla[0] === "−" ? "-" : tecla[0]);
-                    else if (acao === "igual") calcIgual(calc);
+                    else if (acao === "igual") {
+                        const tinhaOperacao = calc.operador !== null && calc.acumulado !== null && !calc.erro;
+                        calcIgual(calc);
+                        if (tinhaOperacao && !calc.erro) {
+                            registrarHistorico("Calculadora", calc.expressao.replace(/ =$/, ""), [
+                                [calc.expressao, calcExibir(calc.atual), "final"]
+                            ]);
+                        }
+                    }
                     else if (acao === "porcentagem") calcPorcentagem(calc);
                     else if (acao === "sinal") calcSinal(calc);
                     else if (acao === "apagar") calcApagar(calc);
@@ -689,7 +858,7 @@
 
         // Abas
         function trocarAba(aba) {
-            const nomes = { parcelas: "Parcelas", desconto: "Desconto", calculadora: "Calculadora" };
+            const nomes = { parcelas: "Parcelas", desconto: "Desconto", calculadora: "Calculadora", historico: "Historico" };
             Object.keys(nomes).forEach(function (chave) {
                 document.getElementById("aba" + nomes[chave]).classList.toggle("ativa", chave === aba);
                 document.getElementById("painel" + nomes[chave]).classList.toggle("ativo", chave === aba);
@@ -707,6 +876,7 @@
         });
 
         montarTecladoCalculadora();
+        renderizarHistorico();
         atualizarParcelas();
         atualizarDesconto();
         atualizarCalculadora();
