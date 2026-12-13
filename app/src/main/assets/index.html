@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calculadora de Parcelas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none; /* Impede seleção de texto acidental ao tocar rápido */
+        }
+
+        /* 100dvh garante que a tela não corte botões com a barra do Chrome Mobile */
+        html, body {
+            height: 100dvh;
+            background-color: #111;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px;
+            max-width: 480px;
+            margin: 0 auto;
+            gap: 6px;
+        }
+
+        /* TOPO: ENTRADA DE VALOR */
+        .header {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            text-align: center;
+        }
+
+        .header label {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #ccc;
+        }
+
+        .header input {
+            background-color: #222;
+            color: #fff;
+            border: 2px solid #0066FF;
+            border-radius: 8px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 8px;
+            outline: none;
+            width: 100%;
+            cursor: default;
+        }
+
+        /* TABELA DE PARCELAS */
+        .container-tabela {
+            flex: 1;
+            background-color: #0066FF;
+            border-radius: 8px;
+            padding: 2px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 120px;
+        }
+
+        .tabela-header {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            background-color: #0066FF;
+            padding: 6px 0;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .tabela-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            overflow-y: auto;
+            background-color: #111;
+            border-bottom-left-radius: 6px;
+            border-bottom-right-radius: 6px;
+        }
+
+        .linha {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            align-items: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 6px 0;
+        }
+
+        .linha.off {
+            background-color: #00C853;
+            color: #fff;
+        }
+
+        .linha.par {
+            background-color: #2B2B2B;
+        }
+
+        .linha.impar {
+            background-color: #3A3A3A;
+        }
+
+        /* TECLADO VIRTUAL TOUCH */
+        .teclado {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 6px;
+            height: 48%; /* Proporção ideal para encaixe perfeito */
+            max-height: 280px;
+        }
+
+        .btn-tecla {
+            background-color: #222;
+            color: #fff;
+            border: 1px solid #333;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: background 0.1s, transform 0.05s;
+        }
+
+        .btn-tecla:active {
+            background-color: #0066FF;
+            transform: scale(0.96);
+        }
+
+        .btn-tecla.btn-clear {
+            background-color: #d32f2f;
+            color: #fff;
+        }
+
+        .btn-tecla.btn-clear:active {
+            background-color: #9a0007;
+        }
+
+        .btn-tecla.btn-back {
+            background-color: #333;
+            font-size: 1.3rem;
+        }
+
+        .btn-tecla.btn-back:active {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <label for="valorInput">Digite o valor</label>
+        <!-- readonly + inputmode="none" impedem abertura do teclado do celular -->
+        <input type="text" id="valorInput" readonly inputmode="none" placeholder="R$ 0,00" onfocus="this.blur()">
+    </div>
+
+    <div class="container-tabela">
+        <div class="tabela-header">
+            <div>FORMA</div>
+            <div>PARCELA</div>
+        </div>
+        <div class="tabela-body" id="tabelaBody"></div>
+    </div>
+
+    <!-- TECLADO VIRTUAL TOUCH -->
+    <div class="teclado">
+        <button class="btn-tecla" onclick="adicionarDigito('1')">1</button>
+        <button class="btn-tecla" onclick="adicionarDigito('2')">2</button>
+        <button class="btn-tecla" onclick="adicionarDigito('3')">3</button>
+        
+        <button class="btn-tecla" onclick="adicionarDigito('4')">4</button>
+        <button class="btn-tecla" onclick="adicionarDigito('5')">5</button>
+        <button class="btn-tecla" onclick="adicionarDigito('6')">6</button>
+        
+        <button class="btn-tecla" onclick="adicionarDigito('7')">7</button>
+        <button class="btn-tecla" onclick="adicionarDigito('8')">8</button>
+        <button class="btn-tecla" onclick="adicionarDigito('9')">9</button>
+        
+        <button class="btn-tecla btn-clear" onclick="limpar()">C</button>
+        <button class="btn-tecla" onclick="adicionarDigito('0')">0</button>
+        <button class="btn-tecla btn-back" onclick="apagarDigito()">⌫</button>
+    </div>
+
+    <script>
+        const input = document.getElementById("valorInput");
+        const tabelaBody = document.getElementById("tabelaBody");
+        let digitos = "";
+
+        function formatarReal(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function adicionarDigito(d) {
+            if (digitos.length >= 8) return; // Limite de dígitos
+            if (digitos === "" && d === "0") return; // Evita zeros à esquerda
+            digitos += d;
+            atualizar();
+        }
+
+        function apagarDigito() {
+            digitos = digitos.slice(0, -1);
+            atualizar();
+        }
+
+        function limpar() {
+            digitos = "";
+            atualizar();
+        }
+
+        function obterValorFloat() {
+            if (!digitos) return 0;
+            return parseInt(digitos, 10) / 100;
+        }
+
+        function atualizar() {
+            let valor = obterValorFloat();
+
+            if (valor > 0) {
+                input.value = formatarReal(valor);
+            } else {
+                input.value = "";
+            }
+
+            tabelaBody.innerHTML = "";
+            if (valor <= 0) return;
+
+            // 10% OFF
+            let valorOff = valor * 0.90;
+            tabelaBody.appendChild(criarLinha("10% OFF", formatarReal(valorOff), "off"));
+
+            // Parcelas 2x até 10x
+            for (let i = 2; i <= 10; i++) {
+                let valorParcela = valor / i;
+                let classeTag = (i % 2 === 0) ? "par" : "impar";
+                tabelaBody.appendChild(criarLinha(`${i}x`, formatarReal(valorParcela), classeTag));
+            }
+        }
+
+        function criarLinha(forma, parcela, classe) {
+            let div = document.createElement("div");
+            div.className = `linha ${classe}`;
+            div.innerHTML = `<div>${forma}</div><div>${parcela}</div>`;
+            return div;
+        }
+    </script>
+</body>
+</html>
