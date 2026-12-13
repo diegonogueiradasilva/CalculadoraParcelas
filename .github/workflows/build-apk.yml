@@ -26,17 +26,17 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk Calculadora-de-Parcelas-1.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Calculadora-de-Parcelas-1.1.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Calculadora-de-Parcelas-1.0
-          path: Calculadora-de-Parcelas-1.0.apk
+          name: Calculadora-de-Parcelas-1.1
+          path: Calculadora-de-Parcelas-1.1.apk
       - name: Publicar release
         if: github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0
-          name: Calculadora de Parcelas 1.0
+          tag_name: v1.1
+          name: Calculadora de Parcelas 1.1
           body: |
             Calculadora de parcelas em aplicativo Android: teclado virtual próprio sem abrir o teclado do celular, 10% OFF e parcelas de 2x até 10x. Funciona sem internet e sem permissões.
-          files: Calculadora-de-Parcelas-1.0.apk
+          files: Calculadora-de-Parcelas-1.1.apk
