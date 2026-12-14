@@ -1,0 +1,36 @@
+name: Build GameHub EXE
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar EXE nativo Win32 (MinGW, estatico)
+        shell: pwsh
+        run: |
+          $gcc = "C:\msys64\mingw64\bin\gcc.exe"
+          $windres = "C:\msys64\mingw64\bin\windres.exe"
+          if (-not (Test-Path $gcc)) { throw "MinGW nao encontrado no runner" }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Push-Location gamehub
+          & $windres calculadora.rc -O coff -o calculadora-res.o
+          if ($LASTEXITCODE -ne 0) { throw "windres falhou" }
+          & $gcc -O2 -Wall -static -static-libgcc -mwindows -o ..\dist\Calculadora-de-Parcelas-GameHub.exe calculadora.c calculadora-res.o -luser32 -lgdi32 -lm
+          if ($LASTEXITCODE -ne 0) { throw "gcc falhou" }
+          Pop-Location
+          Get-Item dist\Calculadora-de-Parcelas-GameHub.exe | Select-Object Name, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Calculadora-de-Parcelas-GameHub
+          path: dist/Calculadora-de-Parcelas-GameHub.exe
+      - name: Publicar release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.3-gamehub
+          name: Calculadora de Parcelas 1.3 para GameHub (Wine)
+          body: |
+            Versão da Calculadora de Parcelas feita para funcionar no GameHub (emulador de Windows no Android) e no Winlator: programa nativo Win32 leve, um único .exe portátil, sem WebView2 e sem dependências exóticas. Abas Parcelas, Desconto (só em porcentagem, todas as divisões visíveis), Calculadora normal e Histórico com registro automático de cada cálculo (salvo em historico.txt ao lado do .exe). Teclado na tela clicável e teclado físico, vírgula e digitação comum, janela do tamanho aproximado da Calculadora padrão do Windows, redimensionável. No GameHub (versão do site oficial), importe como jogo/programa local escolhendo este .exe.
+          files: dist/Calculadora-de-Parcelas-GameHub.exe
