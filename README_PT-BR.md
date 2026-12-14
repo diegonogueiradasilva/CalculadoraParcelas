@@ -18,3 +18,7 @@ O APK pronto fica na página de releases deste repositório.
 ## Compilar
 
 O APK é compilado pelo GitHub Actions (workflow "Build APK"), que publica a release com o APK para baixar.
+
+## Versão para GameHub (Wine)
+
+A release `v1.3-gamehub` traz um `.exe` nativo Win32 leve, feito para rodar no GameHub (emulador de Windows no Android) e no Winlator, sem WebView2. No GameHub do site oficial, importe como jogo/programa local escolhendo o `.exe`. O histórico fica salvo em `historico.txt` ao lado do executável. Código em `gamehub/calculadora.c`, compilado pelo workflow "Build GameHub EXE".
