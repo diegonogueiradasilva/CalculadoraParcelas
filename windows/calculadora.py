@@ -17,11 +17,27 @@ INJECAO = """
     button { cursor: pointer; }
     .btn-tecla:hover { filter: brightness(1.25); }
     .aba:hover { filter: brightness(1.25); }
+    /* Windows: sem teclado virtual em Parcelas e Desconto (digita no
+       teclado fisico); a tabela de resultados ocupa o espaco todo. */
+    #tecladoParcelas, #tecladoDesconto { display: none; }
+    .header label { font-size: 1rem; }
+    .header input { font-size: 2rem; padding: 10px 8px; }
+    .tabela-header { font-size: 1rem; padding: 8px 0; }
+    .linha { font-size: 1.3rem; }
+    .linha.resumo { font-size: 1.1rem; }
+    .linha.resumo.final { font-size: 1.3rem; }
 </style>
 <script>
 document.addEventListener('keydown', function (e) {
     var painel = document.querySelector('.painel.ativo');
     if (!painel) return;
+    // Tab alterna entre valor e desconto na aba Desconto
+    if (e.key === 'Tab' && painel.id === 'painelDesconto') {
+        e.preventDefault();
+        var atual = document.getElementById('descontoInput').classList.contains('selecionado');
+        selecionarCampoDesconto(atual ? 'valor' : 'desconto');
+        return;
+    }
     var mapa = {
         'Backspace': '\\u232b', 'Delete': 'C', 'Escape': 'C',
         ',': ',', '.': ',', '+': '+', '-': '\\u2212',
@@ -69,9 +85,9 @@ def main():
     webview.create_window(
         "Calculadora de Parcelas",
         html=html,
-        width=350,
-        height=580,
-        min_size=(300, 480),
+        width=340,
+        height=540,
+        min_size=(300, 460),
         resizable=True,
         background_color="#111111",
     )
